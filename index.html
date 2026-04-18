@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIOT ONE | Libertad Total. Control Absoluto.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        darker: '#020202',
+                        accent: {
+                            cyan: '#00F0FF',
+                            purple: '#BF00FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e5e5e5; overflow-x: hidden; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-black">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-dark/70" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center">
+                    <div class="w-6 h-6 rounded-full bg-dark"></div>
+                </div>
+                <span class="font-display font-bold text-2xl tracking-widest text-white">RIOT</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#features" class="hover:text-white transition-colors">Características</a>
+                <a href="#experience" class="hover:text-white transition-colors">Experiencia</a>
+                <a href="#origin" class="hover:text-white transition-colors">Origen</a>
+            </div>
+            <button class="bg-white text-black px-6 py-2 rounded-full font-medium text-sm hover:bg-accent-cyan transition-all">Pre-ordenar</button>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 reveal">
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-[1.1]">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">RIOT ONE</span>
+                    <span class="block text-3xl md:text-5xl mt-2 text-white">Libertad Total.</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-lg">Sistema DJ portátil creado en Perú para sets profesionales sin laptop.</p>
+                <a href="#features" class="inline-flex items-center gap-2 bg-gradient-to-r from-accent-cyan to-blue-500 text-black px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform">
+                    Descubre el poder <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 150) el.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
